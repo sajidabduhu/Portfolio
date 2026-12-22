@@ -18,7 +18,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Hind Siliguri (বাংলা) & Space Grotesk (ইংরেজি) -->
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
@@ -30,8 +30,8 @@
                         brandCard: '#141414',   // কার্ডের ব্যাকগ্রাউন্ড
                     },
                     fontFamily: {
-                        sans: ['"Hind Siliguri"', '"Space Grotesk"', 'sans-serif'],
-                        display: ['"Space Grotesk"', '"Hind Siliguri"', 'sans-serif'],
+                        sans: ['"Inter"', '"Hind Siliguri"', 'sans-serif'],
+                        display: ['"Sora"', '"Hind Siliguri"', 'sans-serif'],
                     }
                 }
             }
@@ -79,28 +79,13 @@
         }
 
         /* প্রোফাইল ছবি ফ্লিপ/ট্রানজিশন ইফেক্ট */
-        .avatar-container {
-            perspective: 1000px;
-        }
-        .avatar-inner {
-            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        .avatar-inner.is-flipped {
-            transform: rotateY(180deg);
-        }
-        /* ডেস্কটপে মাউস রাখলেই সিক্রেট আইডেন্টিটি দেখা যাবে, নইলে নয় */
-        @media (hover: hover) and (pointer: fine) {
-            .avatar-container:hover .avatar-inner {
-                transform: rotateY(180deg);
-            }
-        }
-        .avatar-front, .avatar-back {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
         .avatar-back {
-            transform: rotateY(180deg);
+            clip-path: circle(0px at var(--mx, 50%) var(--my, 50%));
+            transition: clip-path 0.25s ease;
+            pointer-events: none;
+        }
+        .avatar-container.revealing .avatar-back {
+            clip-path: circle(72px at var(--mx, 50%) var(--my, 50%));
         }
 
         /* সোশ্যাল মিডিয়া: নিচে নিচে নয়, পাশে স্ক্রল */
@@ -560,23 +545,18 @@
 
     <!-- ইন্টারঅ্যাকশন জাভাস্ক্রিপ্ট -->
     <script>
-        // ছবিতে ক্লিক করলে স্পাইডারম্যানের ছবিতে রূপান্তর
+        // মাউস নিলে গোল জায়গা জুড়ে স্পাইডারম্যান দেখা যাবে (সিক্রেট আইডেন্টিটি)
         const avatarToggle = document.getElementById('avatar-toggle');
-        const avatarCard = document.getElementById('avatar-card');
-        const avatarHint = document.getElementById('avatar-hint');
-
-        let isSpiderMan = false;
-
-        avatarToggle.addEventListener('click', () => {
-            isSpiderMan = !isSpiderMan;
-            avatarCard.classList.toggle('is-flipped');
-
-            if (isSpiderMan) {
-                avatarHint.textContent = currentLang === 'en' ? translations['আবার ক্লিক করলে আসল রূপে ফিরবেন!'] : 'আবার ক্লিক করলে আসল রূপে ফিরবেন!';
-            } else {
-                avatarHint.textContent = currentLang === 'en' ? translations['ডেস্কটপে মাউস রাখুন, মোবাইলে ক্লিক করুন (সিক্রেট আইডেন্টিটি!)'] : 'ডেস্কটপে মাউস রাখুন, মোবাইলে ক্লিক করুন (সিক্রেট আইডেন্টিটি!)';
-            }
-        });
+        function moveReveal(e) {
+            const r = avatarToggle.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * 100;
+            const y = ((e.clientY - r.top) / r.height) * 100;
+            avatarToggle.style.setProperty('--mx', x + '%');
+            avatarToggle.style.setProperty('--my', y + '%');
+        }
+        avatarToggle.addEventListener('mousemove', e => { moveReveal(e); avatarToggle.classList.add('revealing'); });
+        avatarToggle.addEventListener('mouseleave', () => avatarToggle.classList.remove('revealing'));
+        avatarToggle.addEventListener('touchstart', e => { moveReveal(e.touches[0]); avatarToggle.classList.toggle('revealing'); }, { passive: true });
 
         // পাশে-স্ক্রল বাটন (সোশ্যাল মিডিয়া, পোস্টার, ব্যানার)
         document.querySelectorAll('[data-scroll-target]').forEach(btn => {
