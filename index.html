@@ -51,12 +51,12 @@
         
         .marquee-content-left {
             display: inline-flex;
-            animation: scroll-left 25s linear infinite;
+            animation: scroll-left 64s linear infinite;
         }
 
         .marquee-content-right {
             display: inline-flex;
-            animation: scroll-right 25s linear infinite;
+            animation: scroll-right 64s linear infinite;
         }
 
         .marquee-wrapper:hover .marquee-content-left,
@@ -165,12 +165,12 @@
     </nav>
 
     <!-- হিরো সেকশন: ছবি (ক্লিক করলে স্পাইডারম্যান), নাম ও পরিচিতি -->
-    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center lg:text-left">
-        <div class="lg:grid lg:grid-cols-[340px,1fr] lg:gap-14 lg:items-center">
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center md:text-left">
+        <div class="md:grid md:grid-cols-[300px,1fr] lg:grid-cols-[340px,1fr] md:gap-10 lg:gap-14 md:items-center">
         
         <!-- ক্লিকেবল প্রোফাইল ছবি -->
-        <div class="relative inline-block lg:block mb-6 lg:mb-0 group">
-            <div id="avatar-toggle" class="avatar-container w-52 h-52 sm:w-56 sm:h-56 lg:w-80 lg:h-80 mx-auto cursor-pointer select-none" title="মাউস রাখুন বা ক্লিক করুন — সিক্রেট আইডেন্টিটি!">
+        <div class="relative inline-block md:block mb-6 md:mb-0 group">
+            <div id="avatar-toggle" class="avatar-container w-52 h-52 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 mx-auto cursor-pointer select-none" title="মাউস রাখুন বা ক্লিক করুন — সিক্রেট আইডেন্টিটি!">
                 <div id="avatar-card" class="avatar-inner relative w-full h-full rounded-[2rem] border-4 border-brandYellow shadow-[0_0_35px_rgba(250,204,21,0.3)]">
                     <!-- সামনে: আপনার ছবি (এখানে নিজের ছবির লিংক বসান) -->
                     <div class="avatar-front absolute inset-0 rounded-[1.75rem] overflow-hidden bg-brandCard">
@@ -195,7 +195,7 @@
 
         <div>
         <!-- রোল ব্যাজ -->
-        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-4">
+        <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-4">
             <span class="px-4 py-1 bg-brandYellow text-black font-bold text-sm rounded-full uppercase tracking-wide">
                 <i class="fas fa-pen-nib mr-1"></i> গ্রাফিক ও ব্র্যান্ড ডিজাইনার
             </span>
@@ -210,12 +210,12 @@
         </h1>
 
         <!-- ডেসক্রিপশন -->
-        <p id="bio" class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+        <p id="bio" class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto md:mx-0 leading-relaxed mb-8">
             প্রায় <strong class="text-white">ছয় বছর</strong> ধরে গ্রাফিক ডিজাইন করছি। আমার বিশেষত্ব <strong class="text-white">কুফি ক্যালিগ্রাফি</strong> — নাম ও ব্র্যান্ডের জন্য অর্থবহ লোগো, পাশাপাশি সোশ্যাল মিডিয়া, পোস্টার, ব্যানার আর বুক কভার ডিজাইন। আর ডিজাইনের বাইরে আমি একজন <strong class="text-white">শিক্ষক</strong>।
         </p>
 
         <!-- অ্যাকশন বাটন -->
-        <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+        <div class="flex flex-wrap justify-center md:justify-start gap-4">
             <a href="#logos" class="px-8 py-3.5 bg-brandYellow text-black font-bold rounded-full hover:bg-white transition shadow-lg shadow-brandYellow/20">
                 আমার কাজগুলো দেখুন
             </a>
@@ -611,6 +611,11 @@
         }
         langBtn.addEventListener('click', () => setLang(currentLang === 'bn' ? 'en' : 'bn'));
         try { if (localStorage.getItem('portfolio-lang') === 'en') setLang('en'); } catch (e) {}
+
+        // মারকুই কার্ড বাড়িয়ে নেওয়া, যাতে বড় পর্দায়ও মাঝখানে ফাঁকা না থাকে
+        document.querySelectorAll('.marquee-content-left, .marquee-content-right').forEach(row => {
+            row.innerHTML = row.innerHTML.repeat(4);
+        });
 
         // মোবাইল মেনু টগল
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
