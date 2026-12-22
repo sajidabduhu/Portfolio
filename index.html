@@ -143,7 +143,10 @@
                     <a href="#services" class="text-gray-300 hover:text-brandYellow transition">সার্ভিস</a>
                     <a href="#contact" class="px-5 py-2 bg-brandYellow text-black font-semibold rounded-full hover:bg-white transition">যোগাযোগ</a>
                 </div>
-                <button id="lang-toggle" class="ml-3 px-4 py-1.5 rounded-full border border-brandYellow text-brandYellow text-sm font-bold hover:bg-brandYellow hover:text-black transition" aria-label="Switch language / ভাষা বদলান">EN</button>
+                <button id="lang-toggle" class="ml-3 flex items-center gap-1 p-1 rounded-full border border-brandYellow/60 bg-white/5 text-sm font-bold transition hover:border-brandYellow" aria-label="Switch language / ভাষা বদলান">
+                    <span id="lang-bn" class="px-3 py-1 rounded-full bg-brandYellow text-black transition">বাংলা</span>
+                    <span id="lang-en" class="px-3 py-1 rounded-full text-brandYellow transition">EN</span>
+                </button>
                 <!-- মোবাইল মেনু বাটন -->
                 <button id="mobile-menu-btn" class="md:hidden text-white p-2 focus:outline-none">
                     <i class="fas fa-bars text-xl"></i>
@@ -162,11 +165,12 @@
     </nav>
 
     <!-- হিরো সেকশন: ছবি (ক্লিক করলে স্পাইডারম্যান), নাম ও পরিচিতি -->
-    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center lg:text-left">
+        <div class="lg:grid lg:grid-cols-[340px,1fr] lg:gap-14 lg:items-center">
         
         <!-- ক্লিকেবল প্রোফাইল ছবি -->
-        <div class="relative inline-block mb-6 group">
-            <div id="avatar-toggle" class="avatar-container w-52 h-52 sm:w-56 sm:h-56 mx-auto cursor-pointer select-none" title="মাউস রাখুন বা ক্লিক করুন — সিক্রেট আইডেন্টিটি!">
+        <div class="relative inline-block lg:block mb-6 lg:mb-0 group">
+            <div id="avatar-toggle" class="avatar-container w-52 h-52 sm:w-56 sm:h-56 lg:w-80 lg:h-80 mx-auto cursor-pointer select-none" title="মাউস রাখুন বা ক্লিক করুন — সিক্রেট আইডেন্টিটি!">
                 <div id="avatar-card" class="avatar-inner relative w-full h-full rounded-[2rem] border-4 border-brandYellow shadow-[0_0_35px_rgba(250,204,21,0.3)]">
                     <!-- সামনে: আপনার ছবি (এখানে নিজের ছবির লিংক বসান) -->
                     <div class="avatar-front absolute inset-0 rounded-[1.75rem] overflow-hidden bg-brandCard">
@@ -189,8 +193,9 @@
             </div>
         </div>
 
+        <div>
         <!-- রোল ব্যাজ -->
-        <div class="flex flex-wrap justify-center gap-2 mb-4">
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-4">
             <span class="px-4 py-1 bg-brandYellow text-black font-bold text-sm rounded-full uppercase tracking-wide">
                 <i class="fas fa-pen-nib mr-1"></i> গ্রাফিক ও ব্র্যান্ড ডিজাইনার
             </span>
@@ -205,18 +210,20 @@
         </h1>
 
         <!-- ডেসক্রিপশন -->
-        <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+        <p id="bio" class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
             প্রায় <strong class="text-white">ছয় বছর</strong> ধরে গ্রাফিক ডিজাইন করছি। আমার বিশেষত্ব <strong class="text-white">কুফি ক্যালিগ্রাফি</strong> — নাম ও ব্র্যান্ডের জন্য অর্থবহ লোগো, পাশাপাশি সোশ্যাল মিডিয়া, পোস্টার, ব্যানার আর বুক কভার ডিজাইন। আর ডিজাইনের বাইরে আমি একজন <strong class="text-white">শিক্ষক</strong>।
         </p>
 
         <!-- অ্যাকশন বাটন -->
-        <div class="flex flex-wrap justify-center gap-4">
+        <div class="flex flex-wrap justify-center lg:justify-start gap-4">
             <a href="#logos" class="px-8 py-3.5 bg-brandYellow text-black font-bold rounded-full hover:bg-white transition shadow-lg shadow-brandYellow/20">
                 আমার কাজগুলো দেখুন
             </a>
             <a href="#contact" class="px-8 py-3.5 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-black transition">
                 কথা বলুন
             </a>
+        </div>
+        </div>
         </div>
     </section>
 
@@ -594,7 +601,12 @@
             textNodes.forEach(t => t.node.nodeValue = lang === 'en' ? t.en : t.bn);
             document.documentElement.lang = lang;
             document.title = 'Sajid Abduhu | Graphic Designer & Educator';
-            langBtn.textContent = lang === 'en' ? 'বাংলা' : 'EN';
+            document.getElementById('bio').innerHTML = lang === 'en'
+                ? 'I have been designing for about <strong class="text-white">six years</strong>. My specialty is <strong class="text-white">Kufi calligraphy</strong> — meaningful logos for names and brands, along with social media, poster, banner and book cover design. Beyond design, I am an <strong class="text-white">Educator</strong>.'
+                : 'প্রায় <strong class="text-white">ছয় বছর</strong> ধরে গ্রাফিক ডিজাইন করছি। আমার বিশেষত্ব <strong class="text-white">কুফি ক্যালিগ্রাফি</strong> — নাম ও ব্র্যান্ডের জন্য অর্থবহ লোগো, পাশাপাশি সোশ্যাল মিডিয়া, পোস্টার, ব্যানার আর বুক কভার ডিজাইন। আর ডিজাইনের বাইরে আমি একজন <strong class="text-white">শিক্ষক</strong>।';
+            const bnPill = document.getElementById('lang-bn'), enPill = document.getElementById('lang-en');
+            bnPill.className = 'px-3 py-1 rounded-full transition ' + (lang === 'bn' ? 'bg-brandYellow text-black' : 'text-brandYellow');
+            enPill.className = 'px-3 py-1 rounded-full transition ' + (lang === 'en' ? 'bg-brandYellow text-black' : 'text-brandYellow');
             try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
         }
         langBtn.addEventListener('click', () => setLang(currentLang === 'bn' ? 'en' : 'bn'));
