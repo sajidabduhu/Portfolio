@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সাজিদ আব্দুহু | গ্রাফিক ডিজাইনার ও আরবি শিক্ষক</title>
+    <title>Sajid Abduhu | Graphic Designer & Arabic Teacher</title>
     <meta name="description" content="সাজিদ আব্দুহু — প্রায় ছয় বছরের অভিজ্ঞ গ্রাফিক ডিজাইনার। কুফি ক্যালিগ্রাফি লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া, পোস্টার, ব্যানার ও বুক কভার ডিজাইন। পাশাপাশি আরবি ভাষার শিক্ষক।">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -197,7 +197,7 @@
 
         <!-- নাম -->
         <h1 class="text-4xl sm:text-6xl font-bold text-white mb-5 tracking-tight">
-            সাজিদ <span class="text-brandYellow">আব্দুহু</span>
+            Sajid <span class="text-brandYellow">Abduhu</span>
         </h1>
 
         <!-- ডেসক্রিপশন -->
@@ -583,8 +583,7 @@
             currentLang = lang;
             textNodes.forEach(t => t.node.nodeValue = lang === 'en' ? t.en : t.bn);
             document.documentElement.lang = lang;
-            document.title = lang === 'en' ? 'Sajid Abduhu | Graphic Designer & Arabic Teacher'
-                                           : 'সাজিদ আব্দুহু | গ্রাফিক ডিজাইনার ও আরবি শিক্ষক';
+            document.title = 'Sajid Abduhu | Graphic Designer & Arabic Teacher';
             langBtn.textContent = lang === 'en' ? 'বাংলা' : 'EN';
             try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
         }
